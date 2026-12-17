@@ -182,3 +182,41 @@ body {
     transition: none !important;
   }
 }
+/* Profile halftone transition overlay */
+.avatar-halftone-dot {
+  background-image: radial-gradient(
+    rgba(8, 8, 8, 0.92) var(--dot-size, 0.6px),
+    transparent calc(var(--dot-size, 0.6px) + 0.5px)
+  );
+  background-size: 5px 5px;
+  background-color: rgba(8, 8, 8, var(--ht-tint, 0));
+  opacity: var(--ht-opacity, 0);
+  will-change: opacity, background-color;
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-halftone-dot {
+    display: none !important;
+  }
+}
+/* Base state: Dito ilagay ang transition para sa normal na users */
+.avatar-swap #black,
+.avatar-swap .avatar-hover-img {
+  transition: opacity 0.8s ease-out; /* 'opacity' ang i-animate, hindi transform */
+}
+
+/* Profile image hover swap */
+.avatar-swap:hover #black {
+  opacity: 0;
+}
+
+.avatar-swap:hover .avatar-hover-img {
+  opacity: 1;
+}
+
+/* Para sa accessibility: tinatanggal ang animation kung ayaw ng user ng motion */
+@media (prefers-reduced-motion: reduce) {
+  .avatar-swap #black,
+  .avatar-swap .avatar-hover-img {
+    transition: none;
+  }
+}

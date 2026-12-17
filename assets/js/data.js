@@ -1,5 +1,5 @@
 window.PORTFOLIO_DATA = {
-  contactEmail: 'antonio@example.com',
+  contactEmail: 'antoniotoledo113007@gmail.com',
 
   projects: [
     {
