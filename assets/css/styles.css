@@ -198,25 +198,3 @@ body {
     display: none !important;
   }
 }
-/* Base state: Dito ilagay ang transition para sa normal na users */
-.avatar-swap #black,
-.avatar-swap .avatar-hover-img {
-  transition: opacity 0.8s ease-out; /* 'opacity' ang i-animate, hindi transform */
-}
-
-/* Profile image hover swap */
-.avatar-swap:hover #black {
-  opacity: 0;
-}
-
-.avatar-swap:hover .avatar-hover-img {
-  opacity: 1;
-}
-
-/* Para sa accessibility: tinatanggal ang animation kung ayaw ng user ng motion */
-@media (prefers-reduced-motion: reduce) {
-  .avatar-swap #black,
-  .avatar-swap .avatar-hover-img {
-    transition: none;
-  }
-}

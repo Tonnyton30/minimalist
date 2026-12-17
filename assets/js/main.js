@@ -64,12 +64,26 @@
     const moonIcon = document.getElementById('icon-moon');
     const sunIcon = document.getElementById('icon-sun');
     const toggleBtn = document.getElementById('theme-toggle');
+    const avatarImg = document.getElementById('black');
+    const lightAvatarSrc = avatarImg?.dataset.lightSrc;
+    const darkAvatarSrc = avatarImg?.dataset.darkSrc;
+
+    if (lightAvatarSrc && darkAvatarSrc) {
+      // Preload both theme images so toggling switches immediately without flash.
+      [lightAvatarSrc, darkAvatarSrc].forEach((src) => {
+        const preload = new Image();
+        preload.src = src;
+      });
+    }
 
     function applyTheme(mode) {
       const dark = mode === 'dark';
       htmlEl.classList.toggle('dark', dark);
       moonIcon.classList.toggle('hidden', dark);
       sunIcon.classList.toggle('hidden', !dark);
+      if (avatarImg && lightAvatarSrc && darkAvatarSrc) {
+        avatarImg.src = dark ? darkAvatarSrc : lightAvatarSrc;
+      }
     }
 
     const savedTheme = readStorage(THEME_STORAGE_KEY);

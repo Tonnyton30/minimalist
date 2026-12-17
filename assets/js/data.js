@@ -13,8 +13,8 @@ window.PORTFOLIO_DATA = {
       details: 'Designed and built as a cozy yet modern coffee shop web experience with responsive layout, structured menu sections, and crisp UI transitions.'
     },
     {
-      id: 'mmra',
-      name: 'MMRA',
+      id: 'MMMRA',
+      name: 'MMMRA',
       category: 'Web',
       badge: 'Transport Website',
       year: '2026',
@@ -42,7 +42,7 @@ window.PORTFOLIO_DATA = {
   marqueeItems: [
     'HTML', 'CSS', 'JavaScript', 'Tailwind',
     'MS Dev Tools', 'Git', 'GitHub', 'Figma',
-    'Brew and Bloom', 'MMRA', 'Frontend Developer'
+    'Brew and Bloom', 'MMMRA', 'Frontend Developer'
   ],
 
   certificates: [
@@ -65,7 +65,7 @@ window.PORTFOLIO_DATA = {
   ],
 
   tourSteps: [
-    { id: 'projects', label: '01 — Brew and Bloom, MMRA & Game Project' },
+    { id: 'projects', label: '01 — Brew and Bloom, MMMRA & Game Project' },
     { id: 'experience', label: '02 — Office Assistant · DICT Muzon' },
     { id: 'stack', label: '03 — Tech Stack & tools' },
     { id: 'certificates', label: '04 — Editable certificate templates' },
