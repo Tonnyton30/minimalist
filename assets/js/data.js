@@ -47,20 +47,37 @@ window.PORTFOLIO_DATA = {
 
   certificates: [
     {
-      id: 'cert-template-1',
-      title: 'Certificate Title Placeholder',
-      issuer: 'Issuing Organization (Template)',
-      date: 'Month YYYY',
-      credentialId: 'TEMPLATE-001',
-      description: 'Replace this template card with your real certificate title, issuer, completion date, and verification link or image.'
+      id: 'bscs-symposium-2026',
+      type: 'Participation',
+      title: 'BSCS Symposium 2026 — Building Solutions with AI and Cloud',
+      issuer: 'Immaculada Concepcion College of Soldiers Hills Caloocan City, Inc.',
+      date: 'Nov 6, 2026',
+      credentialId: '',
+      description: 'Certificate of Participation awarded for active participation in the BSCS Symposium 2026 themed "Technology In One Community: Building Solutions with AI and Cloud," held on November 6, 2026 at Immaculada Concepcion College of Soldiers Hills Caloocan City, Inc.',
+      image: 'assets/certifications/bscs-symposium-2026.jpg',
+      pdf: 'assets/certifications/Certificate of Participation - Antonio G. Toledo.pdf'
     },
     {
-      id: 'cert-template-2',
-      title: 'Work Immersion Certificate',
-      issuer: 'DICT Muzon (Template)',
-      date: 'Apr 2026',
-      credentialId: 'TEMPLATE-002',
-      description: 'Template slot for your 10-day Office Assistant Work Immersion completion certificate at DICT Muzon.'
+      id: 'dict-digital-citizenship',
+      type: 'Attendance',
+      title: 'Digital Citizenship',
+      issuer: 'DICT Region III · ICT Academy (Nueva Ecija)',
+      date: 'Oct 30, 2026',
+      credentialId: 'ILCD_RO_DCT-B_2026_03_025',
+      description: 'Certificate of Attendance for successfully attending the four (4) hour information session entitled "Digital Citizenship" conducted by the ICT Academy through DICT Nueva Ecija Provincial Office on October 30, 2026 via an online conferencing platform.',
+      image: 'assets/certifications/digital-citizenship.jpg',
+      pdf: 'assets/certifications/ANTONIO G. TOLEDO_signed.pdf'
+    },
+    {
+      id: 'dict-data-privacy-awareness',
+      type: 'Participation',
+      title: 'Data Privacy Awareness',
+      issuer: 'DICT Bulacan · ILCDB & National Privacy Commission',
+      date: 'Oct 27, 2026',
+      credentialId: '2026-10-BUL-WB-03-OL-043',
+      description: 'Certificate of Participation for successfully participating in the four (4) hour information session entitled "Data Privacy Awareness" by the ICT Literacy and Competency Development Bureau through DICT Bulacan, in partnership with the National Privacy Commission, on October 27, 2026 via an online conferencing platform.',
+      image: 'assets/certifications/data-privacy-awareness.jpg',
+      pdf: 'assets/certifications/43_signed (1).pdf'
     }
   ],
 
@@ -68,7 +85,7 @@ window.PORTFOLIO_DATA = {
     { id: 'projects', label: '01 — Brew and Bloom, MMMRA & Game Project' },
     { id: 'experience', label: '02 — Office Assistant · DICT Muzon' },
     { id: 'stack', label: '03 — Tech Stack & tools' },
-    { id: 'certificates', label: '04 — Editable certificate templates' },
+    { id: 'certificates', label: '04 — Certificates & seminars' },
     { id: 'contact', label: '05 — copy email & connect' }
   ]
 };

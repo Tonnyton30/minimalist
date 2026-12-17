@@ -223,22 +223,41 @@
 
   function renderCertificates() {
     const grid = document.getElementById('certificates-grid');
-    grid.innerHTML = certificates.map((cert) => `
-      <button type="button" data-cert-id="${escapeHtml(cert.id)}" class="open-cert card-lift text-left rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-white dark:bg-surface-darkCard p-4 flex flex-col justify-between gap-4 hover:border-neutral-500 dark:hover:border-neutral-500">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2 font-mono text-[10px]">
-            <span class="rounded border border-line-light dark:border-line-dark bg-surface-light dark:bg-surface-dark px-2 py-0.5 text-neutral-500 dark:text-neutral-400">template</span>
-            <span class="text-neutral-400">${escapeHtml(cert.date)}</span>
+    grid.innerHTML = certificates.map((cert) => {
+      const hasImage = Boolean(cert.image);
+      const cardBorder = hasImage
+        ? 'border border-line-light dark:border-line-dark hover:border-neutral-400 dark:hover:border-neutral-600'
+        : 'border border-dashed border-neutral-300 dark:border-neutral-700 hover:border-neutral-500 dark:hover:border-neutral-500';
+      const previewHtml = hasImage
+        ? `
+          <div class="overflow-hidden rounded-lg border border-line-light dark:border-line-dark bg-neutral-100 dark:bg-neutral-900 aspect-[16/11]">
+            <img src="${escapeHtml(cert.image)}" alt="${escapeHtml(cert.title)} certificate" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
           </div>
-          <h3 class="text-[15px] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">${escapeHtml(cert.title)}</h3>
-          <p class="text-[13px] text-neutral-500 dark:text-neutral-400">${escapeHtml(cert.issuer)}</p>
-        </div>
-        <div class="flex items-center justify-between font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
-          <span>ID: ${escapeHtml(cert.credentialId || 'N/A')}</span>
-          <span>view ↗</span>
-        </div>
-      </button>
-    `).join('');
+        `
+        : '';
+      const badgeLabel = cert.type || 'certificate';
+      const idLabel = cert.credentialId ? `ID: ${escapeHtml(cert.credentialId)}` : 'No ID listed';
+
+      return `
+        <button type="button" data-cert-id="${escapeHtml(cert.id)}" class="group open-cert card-lift text-left rounded-xl ${cardBorder} bg-white dark:bg-surface-darkCard p-4 flex flex-col justify-between gap-3.5">
+          <div class="space-y-3">
+            ${previewHtml}
+            <div class="flex items-center justify-between gap-2 font-mono text-[10px]">
+              <span class="rounded border border-line-light dark:border-line-dark bg-surface-light dark:bg-surface-dark px-2 py-0.5 text-neutral-600 dark:text-neutral-400">${escapeHtml(badgeLabel)}</span>
+              <span class="text-neutral-400">${escapeHtml(cert.date)}</span>
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-[15px] font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 leading-snug">${escapeHtml(cert.title)}</h3>
+              <p class="text-[13px] text-neutral-500 dark:text-neutral-400">${escapeHtml(cert.issuer)}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-line-light/80 dark:border-line-dark/80 font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
+            <span class="truncate">${idLabel}</span>
+            <span class="shrink-0">view ↗</span>
+          </div>
+        </button>
+      `;
+    }).join('');
   }
 
   function initModals() {
@@ -291,15 +310,28 @@
       const cert = certificates.find((item) => item.id === btn.dataset.certId);
       if (!cert) return;
 
+      const previewHtml = cert.image
+        ? `
+          <div class="mt-3 overflow-hidden rounded-xl border border-line-light dark:border-line-dark bg-neutral-100 dark:bg-neutral-900">
+            <img src="${escapeHtml(cert.image)}" alt="${escapeHtml(cert.title)} certificate" class="w-full h-auto block" />
+          </div>
+        `
+        : `<div class="mt-2 rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-surface-light dark:bg-surface-dark p-6 text-center font-mono text-[11px] text-neutral-500">Certificate Image Preview Area<br/>(Swap with real PDF / PNG later)</div>`;
+
+      const pdfLinkHtml = cert.pdf
+        ? `<div class="mt-3"><a href="${escapeHtml(cert.pdf)}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-700 dark:text-neutral-300 underline underline-offset-4 hover:text-neutral-950 dark:hover:text-white">open original pdf ↗</a></div>`
+        : '';
+
       openDetailModal({
-        tag: 'certificate preview',
+        tag: cert.type ? `certificate of ${cert.type.toLowerCase()}` : 'certificate preview',
         title: cert.title,
         meta: `${cert.issuer} · ${cert.date}`,
         bodyHtml: `
-          <p>${escapeHtml(cert.description)}</p>
-          <div class="mt-2 rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-surface-light dark:bg-surface-dark p-6 text-center font-mono text-[11px] text-neutral-500">Certificate Image Preview Area<br/>(Swap with real PDF / PNG later)</div>
+          ${previewHtml}
+          <p class="mt-3 text-[14px]">${escapeHtml(cert.description)}</p>
+          ${pdfLinkHtml}
         `,
-        footerMeta: `ID: ${cert.credentialId || 'N/A'}`,
+        footerMeta: cert.credentialId ? `ID: ${cert.credentialId}` : 'No ID listed',
         closeLabel: 'close'
       });
     });
